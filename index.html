@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XO Arena – Tic Tac Toe</title>
+  <meta name="description" content="XO Arena: play Tic Tac Toe against a friend or an unbeatable AI.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+  <!-- Start screen -->
+  <main id="startScreen" class="screen">
+    <section class="glass hero">
+      <div class="mini-board" aria-hidden="true">
+        <span class="x">X</span><span></span><span class="o">O</span>
+        <span></span><span class="x">X</span><span></span>
+        <span class="o">O</span><span></span><span class="x">X</span>
+      </div>
+      <h1 class="logo">XO ARENA</h1>
+      <p class="tagline">Challenge a friend, or face an AI that never loses.</p>
+      <button id="playBtn" class="btn btn-primary btn-lg" type="button">Play</button>
+    </section>
+  </main>
+
+  <!-- Game screen -->
+  <main id="gameScreen" class="screen" hidden>
+    <header class="topbar">
+      <h1 class="logo logo-sm">XO ARENA</h1>
+      <button id="muteBtn" class="btn btn-icon" type="button" aria-label="Mute sound"></button>
+    </header>
+
+    <div class="layout">
+      <aside class="glass card settings" aria-label="Game settings">
+        <div class="field">
+          <span class="label">Game mode</span>
+          <div class="segmented" data-setting="mode">
+            <button type="button" data-value="ai">vs Computer</button>
+            <button type="button" data-value="pvp">2 Players</button>
+          </div>
+        </div>
+        <div class="field" id="difficultyField">
+          <span class="label">Difficulty</span>
+          <div class="segmented" data-setting="difficulty">
+            <button type="button" data-value="easy">Easy</button>
+            <button type="button" data-value="medium">Medium</button>
+            <button type="button" data-value="hard">Hard</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Player 1 plays as</span>
+          <div class="segmented" data-setting="p1Symbol">
+            <button type="button" data-value="X" class="sym-x">X</button>
+            <button type="button" data-value="O" class="sym-o">O</button>
+          </div>
+        </div>
+        <p class="hint">X always moves first. Changing a setting starts a new round.</p>
+      </aside>
+
+      <section class="main">
+        <div class="scoreboard">
+          <div class="glass card player" id="card-p1">
+            <span class="badge" id="badge-p1"></span>
+            <input id="name-p1" type="text" maxlength="14" autocomplete="off" aria-label="Player 1 name">
+            <strong class="score" id="score-p1">0</strong>
+          </div>
+          <div class="glass card draws">
+            <span class="muted">Draws</span>
+            <strong class="score" id="score-draws">0</strong>
+          </div>
+          <div class="glass card player" id="card-p2">
+            <span class="badge" id="badge-p2"></span>
+            <input id="name-p2" type="text" maxlength="14" autocomplete="off" aria-label="Player 2 name">
+            <strong class="score" id="score-p2">0</strong>
+          </div>
+        </div>
+
+        <div id="turnIndicator" class="turn" role="status" aria-live="polite"></div>
+        <div id="board" class="board" role="grid" aria-label="Tic Tac Toe board"></div>
+        <div id="resultBanner" class="banner" role="alert" hidden></div>
+
+        <div class="actions">
+          <button id="restartBtn" class="btn btn-primary" type="button">Restart</button>
+          <button id="newGameBtn" class="btn btn-ghost" type="button">New game</button>
+          <button id="resetScoresBtn" class="btn btn-danger" type="button">Reset scores</button>
+        </div>
+
+        <div class="glass card stats" aria-label="Game statistics">
+          <div><strong id="stat-games">0</strong><span>Games</span></div>
+          <div><strong id="stat-rate">0%</strong><span>P1 win rate</span></div>
+          <div><strong id="stat-streak">0</strong><span>Best streak</span></div>
+          <div><strong id="stat-moves">0</strong><span>Last game moves</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="confirmDialog" class="glass">
+    <form method="dialog">
+      <h2>Reset all scores?</h2>
+      <p>Wins, draws and statistics will be cleared. This can't be undone.</p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" value="cancel">Keep scores</button>
+        <button class="btn btn-danger" value="confirm">Reset scores</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
