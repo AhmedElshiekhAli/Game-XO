@@ -414,6 +414,7 @@ const players = {
         name: "",
         avatar: "🐱"
     }
+    //some logic to handle keyboard navigation for accessibility
 };
 
 // Avatar Selection
