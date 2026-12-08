@@ -459,6 +459,7 @@ document.getElementById("startGame").addEventListener("click", () => {
     if (typeof resetGame === "function") {
         resetGame();
     }
+    // If not, you can manually reset the game state here
 });
 
 // Change Players
