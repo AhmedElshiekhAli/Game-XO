@@ -469,12 +469,7 @@ document.getElementById("changePlayers").addEventListener("click", () => {
 
     document.getElementById("errorMessage").textContent = "";
 });
-function updateTurnMessage(currentPlayer) {
-    const player = players[currentPlayer];
 
-    document.getElementById("turnMessage").textContent =
-        `${player.avatar} ${player.name}'s Turn (${currentPlayer})`;
-}
 buildBoard();
 bindEvents();
 renderAll();
