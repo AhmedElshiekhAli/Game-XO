@@ -10,7 +10,47 @@
 </head>
 <body>
   <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+  
+<!-- Players Registration -->
+<section id="players-screen" class="players-screen">
+    <div class="players-card">
+        <h1>XO GAME</h1>
+        <p>Enter players details to start playing</p>
 
+        <div class="player-input">
+            <label for="playerX">Player X</label>
+            <input type="text" id="playerX" placeholder="Enter Player X name">
+
+            <div class="avatars" id="avatarsX">
+                <button class="avatar selected" data-player="X" data-avatar="😀">😀</button>
+                <button class="avatar" data-player="X" data-avatar="😎">😎</button>
+                <button class="avatar" data-player="X" data-avatar="🔥">🔥</button>
+            </div>
+        </div>
+
+        <div class="player-input">
+            <label for="playerO">Player O</label>
+            <input type="text" id="playerO" placeholder="Enter Player O name">
+
+            <div class="avatars" id="avatarsO">
+                <button class="avatar selected" data-player="O" data-avatar="🐱">🐱</button>
+                <button class="avatar" data-player="O" data-avatar="👑">👑</button>
+                <button class="avatar" data-player="O" data-avatar="🚀">🚀</button>
+            </div>
+        </div>
+
+        <button id="startGame">Start Game</button>
+        <p id="errorMessage"></p>
+    </div>
+</section>
+
+<!-- Players Information -->
+<div id="players-info" class="players-info" hidden>
+    <span id="playerXInfo"></span>
+    <span id="playerOInfo"></span>
+    <button id="changePlayers">Logout / Change Players</button>
+</div>
+<h2 id="turnMessage">Player X's Turn</h2>
   <!-- Start screen -->
   <main id="startScreen" class="screen">
     <section class="glass hero">
