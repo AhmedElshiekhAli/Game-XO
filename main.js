@@ -403,6 +403,78 @@ function bindEvents() {
   });
 }
 
+// Players Data
+const players = {
+    X: {
+        name: "",
+        avatar: "😀"
+    },
+    O: {
+        name: "",
+        avatar: "🐱"
+    }
+};
+
+// Avatar Selection
+document.querySelectorAll(".avatar").forEach(button => {
+    button.addEventListener("click", () => {
+        const player = button.dataset.player;
+        const avatar = button.dataset.avatar;
+
+        document.querySelectorAll(
+            `.avatar[data-player="${player}"]`
+        ).forEach(btn => btn.classList.remove("selected"));
+
+        button.classList.add("selected");
+        players[player].avatar = avatar;
+    });
+});
+
+// Start Game
+document.getElementById("startGame").addEventListener("click", () => {
+    const nameX = document.getElementById("playerX").value.trim();
+    const nameO = document.getElementById("playerO").value.trim();
+    const error = document.getElementById("errorMessage");
+
+    if (!nameX || !nameO) {
+        error.textContent = "Please enter both players' names!";
+        return;
+    }
+
+    players.X.name = nameX;
+    players.O.name = nameO;
+
+    document.getElementById("playerXInfo").textContent =
+        `${players.X.avatar} ${players.X.name} (X)`;
+
+    document.getElementById("playerOInfo").textContent =
+        `${players.O.avatar} ${players.O.name} (O)`;
+
+    document.getElementById("players-screen").hidden = true;
+    document.getElementById("players-info").hidden = false;
+
+    // Reset game if you already have a reset function
+    if (typeof resetGame === "function") {
+        resetGame();
+    }
+});
+
+// Change Players
+document.getElementById("changePlayers").addEventListener("click", () => {
+    document.getElementById("players-screen").hidden = false;
+    document.getElementById("players-info").hidden = true;
+
+    document.getElementById("playerX").value = players.X.name;
+    document.getElementById("playerO").value = players.O.name;
+
+    document.getElementById("errorMessage").textContent = "";
+});
+function updateTurnMessage(currentPlayer) {
+    const player = players[currentPlayer];
+
+    document.getElementById("turnMessage").textContent =
+        `${player.avatar} ${player.name}'s Turn (${currentPlayer})`;
+}
 buildBoard();
 bindEvents();
 renderAll();
