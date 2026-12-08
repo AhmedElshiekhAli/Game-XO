@@ -8,3 +8,6 @@
 
 ## لقطة من اللعبة
 ![لقطة شاشة للعبة XO](screenshots/main-page.png)
+![git poto](screenshots\xo-tirminal.png)
+-----
+![git poto](screenshots/login-page-xo-game.png)
