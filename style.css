@@ -291,6 +291,7 @@ dialog p { color: var(--muted); line-height: 1.5; }
   .draws { padding-inline: 12px; }
   .banner { font-size: 1.2rem; padding: 12px 20px; }
   .stats strong { font-size: 1.15rem; }
+   /* logic for keyboard navigation */
 }
 
 @media (prefers-reduced-motion: reduce) {
