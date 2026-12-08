@@ -274,7 +274,10 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
 .stats { width: 100%; max-width: 520px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
 .stats div { display: grid; gap: 4px; }
 .stats strong { font-size: 1.4rem; }
-.stats span { font-size: 0.72rem; color: var(--muted); }
+.stats span { font-size: 0.72rem; color: var(--muted); 
+  /*
+  */
+}
 
 /* Dialog */
 dialog { margin: auto; border-radius: 24px; padding: 28px; max-width: min(92vw, 400px); color: var(--text); background: rgba(30, 27, 70, 0.9); }
