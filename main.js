@@ -401,6 +401,7 @@ function bindEvents() {
     renderSettings();
     sounds.click();
   });
+  //some logic to handle keyboard navigation for accessibility
 }
 
 // Players Data
