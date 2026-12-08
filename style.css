@@ -28,6 +28,129 @@ body {
 button, input { font: inherit; color: inherit; }
 button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
+.players-screen {
+    position: fixed;
+    inset: 0;
+    background: #1f242d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.players-card {
+    background: #323946;
+    padding: 35px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    color: white;
+}
+
+.players-card h1 {
+    color: #0ef;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.players-card p {
+    color: #ccc;
+    margin-bottom: 25px;
+}
+
+.player-input {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.player-input label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.player-input input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #0ef;
+    border-radius: 8px;
+    background: #1f242d;
+    color: white;
+    outline: none;
+}
+
+.avatars {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.avatar {
+    font-size: 24px;
+    padding: 8px 12px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #1f242d;
+}
+
+.avatar.selected {
+    border-color: #0ef;
+    background: #454e5c;
+}
+
+#startGame {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: #0ef;
+    color: #1f242d;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#errorMessage {
+    color: #ff5555;
+    margin-top: 12px;
+}
+
+.players-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px;
+    color: white;
+}
+
+#changePlayers {
+    padding: 10px 15px;
+    background: #0ef;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .players-card {
+        padding: 22px;
+    }
+
+    .players-info {
+        flex-direction: column;
+    }
+}
+
 /* Background */
 .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
 .blob { position: absolute; width: 45vmax; height: 45vmax; border-radius: 50%; filter: blur(90px); opacity: 0.35; animation: drift 18s ease-in-out infinite alternate; }
